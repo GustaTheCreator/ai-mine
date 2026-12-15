@@ -1,0 +1,52 @@
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+version = "${mod_version}+${minecraft_version}"
+group = 'dev.mcpfabric'
+base.archivesName = 'mcpfabric-forge'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Shared code is the NeoForge 1.21.1 node's Stonecutter output (vanilla-only, so loader-neutral),
+// plus the Forge adapter in forge/src. Client and common code share one source set: Forge has no
+// split environments. The neoforge package is the only loader code in the shared output.
+def gen = rootProject.file('../versions/1.21.1-neoforge/build/generated/stonecutter')
+sourceSets.main {
+	java {
+		srcDirs = [file("$gen/main/java"), file("$gen/client/java"), file('src/main/java')]
+		exclude '**/neoforge/**', '**/fabric/**'
+	}
+	resources {
+		srcDirs = [file("$gen/main/resources"), file('src/main/resources')]
+		exclude 'fabric.mod.json', 'META-INF/neoforge.mods.toml'
+	}
+}
+
+minecraft {
+	mappings channel: 'official', version: project.minecraft_version
+	runs {
+		client {
+			workingDirectory project.file('run')
+			mods { mcpfabric { source sourceSets.main } }
+		}
+		server {
+			workingDirectory project.file('run-server')
+			args '--nogui'
+			mods { mcpfabric { source sourceSets.main } }
+		}
+	}
+}
+
+dependencies {
+	minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+processResources {
+	def props = [version: version, minecraft_version: minecraft_version, forge_version: forge_version]
+	inputs.properties props
+	filesMatching('META-INF/mods.toml') { expand props }
+}
+

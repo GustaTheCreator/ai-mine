@@ -49,3 +49,7 @@ mctest-results/
 # MCP bundle build output
 .mcpb-stage/
 dist-mcpb/
+forge/build/
+forge/.gradle/
+forge/run/
+forge/run-server/
