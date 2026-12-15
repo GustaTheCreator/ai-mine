@@ -5,6 +5,12 @@ Decide scope (versions, loaders) and prove the smallest end-to-end slice: one lo
 ## Status (done / in progress / blocked)
 - Done: repo and planning README.
 - In progress: PRD, architecture, version matrix.
+## Forge findings (2026-12-15)
+- Repo is a fork of mcpfabric; repo Gradle is 9.9.3. ModDevGradle legacy supports Forge only up to 1.20.1, so it cannot build Forge 1.21.1.
+- ForgeGradle 7 needs Gradle >= 9.3 (compatible). TODO verify: which Minecraft versions FG7 supports, and whether Forge 1.21.1 needs FG6 (Gradle 8.x) instead.
+- Hardcoded two-loader lists to generalise first: gradle/common.gradle:6,14; stonecutter.gradle:30 (a -forge node would be silently treated as fabric); .github/workflows/release.yml; gradle/modrinth.gradle:46.
+- Files to add: build.forge.gradle, versions/1.21.1-forge/gradle.properties, META-INF/mods.toml, dev.mcpfabric.forge.{ForgeEntrypoint,ForgePlatform}, dev.mcpfabric.client.forge.ForgeClientEntrypoint.
+
 ## Next steps
 1. Version matrix: which Minecraft versions, which Java, which loader per range.
 2. Pick the multi-version build approach.
