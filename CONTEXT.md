@@ -1,7 +1,7 @@
 # Context
 Updated: 2026-12-15
 ## Goal now
-Forge 1.21.1 adapter DONE and verified (2026-12-15). Next: more Forge versions, then older Minecraft versions.
+Forge 1.21.1 adapter DONE and verified (2026-12-15). NeoForge 1.21.1 verified in Docker (client, world, command; peak 1.92 GiB). Support matrix: issue #17. Next: more Forge versions, then older Minecraft versions.
 
 Old goal: Decide scope (versions, loaders) and prove the smallest end-to-end slice: one loader, one version, MCP tool `screen.get` and `command.run` against a real client.
 ## Status (done / in progress / blocked)
