@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.2.0]
+
+### Added
+- Forge 1.21.1 adapter (ForgeGradle 6 sub-build in `forge/`, built with `./build-forge.sh build`).
+
 ### Added
 - `get_self` now also reports `botTick`: the bot controller's own tick count, the same
   clock `sequence_status` receipts are stamped with. Unlike `tick` (the player's tick
